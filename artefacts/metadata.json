@@ -1,0 +1,223 @@
+{
+  "cible": "Insurance_Type",
+  "classes": [
+    "Medicaid",
+    "Medicare",
+    "Private",
+    "Self-Pay"
+  ],
+  "variables_finales": [
+    "Age",
+    "Gender",
+    "State",
+    "Tenure_Months",
+    "Specialty",
+    "Visits_Last_Year",
+    "Missed_Appointments",
+    "Days_Since_Last_Visit",
+    "Overall_Satisfaction",
+    "Wait_Time_Satisfaction",
+    "Staff_Satisfaction",
+    "Provider_Rating",
+    "Avg_Out_Of_Pocket_Cost",
+    "Billing_Issues",
+    "Portal_Usage",
+    "Referrals_Made",
+    "Distance_To_Facility_Miles",
+    "Churned",
+    "Cout_Inferieur_500",
+    "Log_Cout",
+    "Log_Cout_Par_Visite",
+    "Taux_Rdv_Manques",
+    "Satisfaction_Moyenne"
+  ],
+  "champs_saisie": {
+    "Age": {
+      "type": "nombre",
+      "min": 18.0,
+      "max": 90.0,
+      "defaut": 54.0,
+      "entier": true
+    },
+    "Gender": {
+      "type": "categorie",
+      "valeurs": [
+        "Female",
+        "Male"
+      ]
+    },
+    "State": {
+      "type": "categorie",
+      "valeurs": [
+        "CA",
+        "FL",
+        "GA",
+        "IL",
+        "MI",
+        "NC",
+        "NY",
+        "OH",
+        "PA",
+        "TX"
+      ]
+    },
+    "Tenure_Months": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 120.0,
+      "defaut": 62.0,
+      "entier": true
+    },
+    "Specialty": {
+      "type": "categorie",
+      "valeurs": [
+        "Cardiology",
+        "Family Medicine",
+        "General Practice",
+        "Internal Medicine",
+        "Neurology",
+        "Orthopedics",
+        "Pediatrics"
+      ]
+    },
+    "Visits_Last_Year": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 15.0,
+      "defaut": 8.0,
+      "entier": true
+    },
+    "Missed_Appointments": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 5.0,
+      "defaut": 2.0,
+      "entier": true
+    },
+    "Days_Since_Last_Visit": {
+      "type": "nombre",
+      "min": 1.0,
+      "max": 730.0,
+      "defaut": 364.5,
+      "entier": true
+    },
+    "Overall_Satisfaction": {
+      "type": "nombre",
+      "min": 1.5,
+      "max": 5.0,
+      "defaut": 3.2,
+      "entier": false
+    },
+    "Wait_Time_Satisfaction": {
+      "type": "nombre",
+      "min": 1.5,
+      "max": 5.0,
+      "defaut": 3.4,
+      "entier": false
+    },
+    "Staff_Satisfaction": {
+      "type": "nombre",
+      "min": 2.0,
+      "max": 5.0,
+      "defaut": 3.5,
+      "entier": false
+    },
+    "Provider_Rating": {
+      "type": "nombre",
+      "min": 2.5,
+      "max": 5.0,
+      "defaut": 3.75,
+      "entier": false
+    },
+    "Avg_Out_Of_Pocket_Cost": {
+      "type": "nombre",
+      "min": 20.0,
+      "max": 1999.0,
+      "defaut": 729.0,
+      "entier": true
+    },
+    "Billing_Issues": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 1.0,
+      "defaut": 0.0,
+      "entier": true
+    },
+    "Portal_Usage": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 1.0,
+      "defaut": 0.0,
+      "entier": true
+    },
+    "Referrals_Made": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 3.0,
+      "defaut": 2.0,
+      "entier": true
+    },
+    "Distance_To_Facility_Miles": {
+      "type": "nombre",
+      "min": 0.6,
+      "max": 50.0,
+      "defaut": 25.35,
+      "entier": false
+    },
+    "Churned": {
+      "type": "nombre",
+      "min": 0.0,
+      "max": 1.0,
+      "defaut": 1.0,
+      "entier": true
+    }
+  },
+  "hyperparametres": {
+    "n_couches": 2,
+    "l2": 1.4419025004199698e-05,
+    "dropout": 0.1,
+    "batchnorm": false,
+    "unites_0": 16,
+    "lr": 0.0033710341251377745,
+    "unites_1": 16,
+    "unites_2": 64
+  },
+  "metriques_test": {
+    "accuracy": 0.45666666666666667,
+    "accuracy_equilibree": 0.450394669037286,
+    "f1_macro": 0.41205747450905017,
+    "auc_ovr": 0.6902572659033095
+  },
+  "comparaison_modeles": [
+    {
+      "Modèle": "ANN TensorFlow",
+      "Accuracy": 0.4567,
+      "Accuracy équilibrée": 0.4504,
+      "F1 macro": 0.4121
+    },
+    {
+      "Modèle": "Régression logistique",
+      "Accuracy": 0.4533,
+      "Accuracy équilibrée": 0.4481,
+      "F1 macro": 0.4126
+    },
+    {
+      "Modèle": "Random Forest",
+      "Accuracy": 0.45,
+      "Accuracy équilibrée": 0.444,
+      "F1 macro": 0.4066
+    },
+    {
+      "Modèle": "Gradient Boosting",
+      "Accuracy": 0.4433,
+      "Accuracy équilibrée": 0.44,
+      "F1 macro": 0.4053
+    },
+    {
+      "Modèle": "Classe majoritaire",
+      "Accuracy": 0.2633,
+      "Accuracy équilibrée": 0.25,
+      "F1 macro": 0.1042
+    }
+  ]
+}
