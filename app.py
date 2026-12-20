@@ -549,7 +549,7 @@ with onglet_perf:
 st.markdown(
     """
     <div class="footer">
-        Prédiction du type d'assurance · ANN TensorFlow/Keras ·
+        Prédiction du type d'assurance ·developpe par DUBEAU ·
         Projet pédagogique Master 2
     </div>
     """,
