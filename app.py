@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from tensorflow import keras
+import tensorflow as tf 
 
 from features import ajouter_variables
 
