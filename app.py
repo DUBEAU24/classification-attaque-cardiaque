@@ -1,5 +1,3 @@
-
-
 from __future__ import annotations
 
 import json
@@ -9,8 +7,6 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
-from tensorflow import keras
-import tensorflow as tf 
 
 from features import ajouter_variables
 
@@ -236,7 +232,8 @@ GROUPES = [
 # =============================================================================
 @st.cache_resource(show_spinner="Chargement du modèle…")
 def charger_ressources():
-    modele = keras.models.load_model(DOSSIER / "modele_insurance.keras", compile=False)
+    # Poids du réseau extraits du .keras (indépendants de la version de Keras/TensorFlow)
+    modele = dict(np.load(DOSSIER / "poids_modele.npz"))
     chemin_paquet = DOSSIER / "pipeline.joblib"
     if chemin_paquet.exists():
         paquet = joblib.load(chemin_paquet)
@@ -262,7 +259,14 @@ def predire(df_brut: pd.DataFrame):
     """Même chaîne que dans le notebook : variables dérivées → preprocessing → ANN."""
     df = ajouter_variables(df_brut)
     x = preprocesseur.transform(df[variables_finales]).astype("float32")
-    return modele.predict(x, verbose=0)
+    # Propagation avant de l'ANN : Dense(relu) -> Dense(relu) -> Dense(softmax)
+    # (les Dropout sont inactifs à l'inférence)
+    h = np.maximum(x @ modele["W0"] + modele["b0"], 0)
+    h = np.maximum(h @ modele["W1"] + modele["b1"], 0)
+    z = h @ modele["W2"] + modele["b2"]
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
 
 
 def champ(col: str, spec: dict):
@@ -550,7 +554,7 @@ with onglet_perf:
 st.markdown(
     """
     <div class="footer">
-        Prédiction du type d'assurance ·developpe par DUBEAU ·
+        Prédiction du type d'assurance · Developpe par DUBEAU ·
         Projet pédagogique Master 2
     </div>
     """,
